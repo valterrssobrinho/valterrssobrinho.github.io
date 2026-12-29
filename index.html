@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Canção do Novo Mundo, de Valter Sobrinho. Ouça o álbum, explore o encarte e conheça o canal de vídeos.">
+  <meta name="theme-color" content="#f8f7f4">
+  <title>Valter Sobrinho — Canção do Novo Mundo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f7f4; --ink: #191919; --muted: #686762;
+      --line: #d0cec7; --panel: #eeece7;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #191a19; --ink: #eeede7; --muted: #b4b3ac;
+      --line: #444641; --panel: #242622;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.55 var(--mono); }
+    main, header, footer { max-width: 1100px; margin: 0 auto; padding-inline: clamp(18px, 4vw, 48px); }
+    a { color: inherit; text-underline-offset: 4px; }
+    button { font: inherit; color: inherit; background: transparent; cursor: pointer; }
+    a, button { transition: color .16s, background .16s, border-color .16s; }
+    a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+    button:disabled { opacity: .35; cursor: default; }
+    .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 22px; padding-block: 25px; border-bottom: 1px solid var(--line); }
+    .brand { text-decoration: none; font-weight: 700; letter-spacing: -.04em; font-size: 16px; }
+    .brand::before { content: "> "; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; }
+    nav a { text-decoration: none; }
+    nav a:hover, footer a:hover { color: var(--paper); background: var(--ink); }
+    .theme { border: 1px solid var(--line); padding: 5px 9px; }
+    .theme:hover, .button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+    .hero { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); gap: clamp(28px, 6vw, 80px); align-items: center; padding-block: clamp(32px, 7vw, 82px); }
+    .cover { width: 100%; height: auto; display: block; background: var(--panel); }
+    .cover-frame { margin: 0; min-width: 0; }
+    .eyebrow { margin: 0 0 17px; color: var(--muted); font-size: 12px; letter-spacing: .11em; text-transform: uppercase; }
+    h1 { margin: 0 0 18px; font: 600 clamp(32px, 5vw, 57px)/1.07 var(--mono); letter-spacing: -.075em; }
+    .title-stack { display: grid; }
+    .title-stack > span { grid-area: 1/1; overflow-wrap: anywhere; }
+    .title-visual { display: none; }
+    .typing-active .title-full { visibility: hidden; }
+    .typing-active .title-visual { display: block; }
+    .typing-active .title-visual::after { content: "▌"; font-size: .7em; margin-left: .08em; animation: blink .75s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .artist { margin: 0 0 35px; font-size: 16px; }
+    .commands { margin: 0; border-top: 1px solid var(--line); }
+    .command { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; align-items: center; text-decoration: none; border-bottom: 1px solid var(--line); padding: 11px 7px; }
+    .command span:first-child { font-weight: 600; }
+    .command span:last-child { color: var(--muted); }
+    .command:hover, .command:focus-visible { background: var(--ink); color: var(--paper); }
+    .command:hover span:last-child, .command:focus-visible span:last-child { color: inherit; }
+    .section { padding-block: 32px 52px; border-top: 1px solid var(--ink); scroll-margin-top: 20px; }
+    .section-head { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 24px; }
+    h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.05em; }
+    h2::before { content: "// "; color: var(--muted); }
+    .muted { color: var(--muted); font-size: 12px; }
+    .spotify { display: block; border: 0; border-radius: 12px; width: 100%; height: 352px; }
+    .reader { display: none; }
+    .enhanced .reader { display: block; }
+    .enhanced .all-pages { display: none; }
+    .enhanced .all-pages.open { display: grid; }
+    .reader-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 200px); gap: 24px; align-items: start; }
+    .page-frame { background: var(--panel); border: 1px solid var(--line); min-width: 0; }
+    .page-image { display: block; width: 100%; max-height: 740px; object-fit: contain; height: auto; }
+    .page-control { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px 0; gap: 10px; }
+    .button { display: inline-flex; justify-content: center; align-items: center; border: 1px solid var(--line); padding: 8px 12px; text-decoration: none; min-height: 40px; }
+    .thumbs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .thumb { border: 1px solid transparent; padding: 3px; min-width: 0; text-align: left; }
+    .thumb img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--panel); }
+    .thumb span { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .thumb[aria-current="page"] { border-color: var(--ink); }
+    .thumb:hover { border-color: var(--ink); }
+    .reader-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; }
+    .all-pages { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin-top: 25px; }
+    .all-pages a { align-self: start; display: block; }
+    .all-pages img { width: 100%; height: auto; display: block; background: var(--panel); }
+    dialog { background: var(--paper); color: var(--ink); border: 1px solid var(--line); max-width: min(94vw,1100px); max-height: 95vh; width: 100%; padding: 0; }
+    dialog::backdrop { background: rgba(0,0,0,.74); }
+    .dialog-bar { position: sticky; top: 0; display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 10px; border-bottom: 1px solid var(--line); background: var(--paper); z-index: 1; }
+    .dialog-image { display: block; width: 100%; margin: auto; max-height: 76vh; object-fit: contain; }
+    .dialog-image.zoomed { width: 160%; max-height: none; max-width: none; }
+    .dialog-scroll { overflow: auto; }
+    .contact { display: flex; flex-wrap: wrap; gap: 12px 26px; }
+    .contact a { overflow-wrap: anywhere; }
+    footer { padding-bottom: 30px; }
+    .foot { border-top: 1px solid var(--line); padding-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; }
+      .cover-frame { max-width: 520px; margin: auto; width: 100%; }
+      h1 { font-size: clamp(32px, 9vw, 54px); }
+      .reader-layout { grid-template-columns: 1fr; gap: 12px; }
+      .thumbs { grid-template-columns: repeat(4,minmax(0,1fr)); }
+      .page-control .button { padding-inline: 8px; font-size: 12px; }
+      .all-pages { grid-template-columns: 1fr; }
+      .top { padding-block: 15px; }
+      nav { gap: 10px 14px; font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header id="inicio">
+    <div class="top">
+      <a class="brand" href="#inicio">VALTER SOBRINHO</a>
+      <nav aria-label="Navegação principal">
+        <a href="#ouvir">Ouvir</a>
+        <a href="#encarte">Encarte</a>
+        <a href="#contato">Contato</a>
+        <button type="button" class="theme" id="theme" hidden>Modo escuro</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Se você está lendo isto, a canção já começou. -->
+    <section class="hero" aria-labelledby="album-title">
+      <figure class="cover-frame">
+        <img src="img/1.png" alt="Capa de Canção do Novo Mundo" class="cover" fetchpriority="high">
+      </figure>
+      <div>
+        <p class="eyebrow">Álbum</p>
+        <h1 id="album-title" aria-label="Canção do Novo Mundo">
+          <span class="title-stack">
+            <span class="title-full">Canção do Novo Mundo</span>
+            <span class="title-visual" aria-hidden="true"></span>
+          </span>
+        </h1>
+        <p class="artist">Valter Sobrinho</p>
+
+        <div class="commands" aria-label="Ouça e assista nas plataformas">
+          <a class="command" href="https://open.spotify.com/intl-pt/album/7blpGyUEhFPPJHQEYKUzZi" target="_blank" rel="noopener"><span>&gt; Ouvir no Spotify</span><span aria-hidden="true">↗</span></a>
+          <a class="command" href="https://www.youtube.com/playlist?list=OLAK5uy_kJzZlFmWfLMRpIYd1iqJFoaSNC9Y0IFjA" target="_blank" rel="noopener"><span>&gt; Álbum no YouTube</span><span aria-hidden="true">↗</span></a>
+          <a class="command" href="https://www.youtube.com/@ValterSobrinhoTV" target="_blank" rel="noopener"><span>&gt; Canal de vídeos</span><span aria-hidden="true">↗</span></a>
+          <a class="command" href="https://www.deezer.com/br/album/898351742" target="_blank" rel="noopener"><span>&gt; Ouvir no Deezer</span><span aria-hidden="true">↗</span></a>
+          <a class="command" href="https://valtersobrinho.hearnow.com/" target="_blank" rel="noopener"><span>&gt; HearNow</span><span aria-hidden="true">↗</span></a>
+          <a class="command" href="#encarte"><span>&gt; Explorar o encarte</span><span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ouvir">
+      <div class="section-head"><h2>Ouvir o álbum</h2><span class="muted">Spotify</span></div>
+      <iframe class="spotify" src="https://open.spotify.com/embed/album/7blpGyUEhFPPJHQEYKUzZi" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify — Canção do Novo Mundo"></iframe>
+    </section>
+
+    <section class="section" id="encarte">
+      <div class="section-head"><h2>Encarte e créditos</h2></div>
+      <div class="reader" id="reader">
+        <div class="reader-layout">
+          <div>
+            <div class="page-frame"><img class="page-image" id="page-image" src="img/2.png" alt="Encarte, página 1 de 7" loading="lazy"></div>
+            <div class="page-control">
+              <button type="button" class="button" id="previous" aria-label="Página anterior">← Anterior</button>
+              <span id="page-count" class="muted" aria-live="polite">01 / 07</span>
+              <button type="button" class="button" id="next" aria-label="Próxima página">Próxima →</button>
+            </div>
+          </div>
+          <div>
+            <div class="thumbs" id="thumbs" aria-label="Páginas do encarte"></div>
+            <div class="reader-actions">
+              <button type="button" class="button" id="expand">Ampliar</button>
+              <button type="button" class="button" id="show-all" aria-controls="all-pages" aria-expanded="false">Ver todas</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="all-pages" id="all-pages">
+        <a href="img/2.png" target="_blank" rel="noopener"><img src="img/2.png" alt="Encarte, página 1" loading="lazy"></a>
+        <a href="img/3.png" target="_blank" rel="noopener"><img src="img/3.png" alt="Encarte, página 2" loading="lazy"></a>
+        <a href="img/4.png" target="_blank" rel="noopener"><img src="img/4.png" alt="Encarte, página 3" loading="lazy"></a>
+        <a href="img/5.png" target="_blank" rel="noopener"><img src="img/5.png" alt="Encarte, página 4" loading="lazy"></a>
+        <a href="img/6.png" target="_blank" rel="noopener"><img src="img/6.png" alt="Encarte, página 5" loading="lazy"></a>
+        <a href="img/7.png" target="_blank" rel="noopener"><img src="img/7.png" alt="Encarte, página 6" loading="lazy"></a>
+        <a href="img/8.png" target="_blank" rel="noopener"><img src="img/8.png" alt="Encarte, página 7" loading="lazy"></a>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="section-head"><h2>Contato</h2></div>
+      <div class="contact">
+        <a href="mailto:valterrssobrinho@gmail.com">valterrssobrinho@gmail.com</a>
+        <a href="https://www.instagram.com/valtersantossobrinho/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://www.youtube.com/@ValterSobrinhoTV" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="foot"><span class="muted">© Valter Sobrinho</span><a href="#inicio">Voltar ao início ↑</a></div></footer>
+
+  <dialog id="viewer" aria-label="Encarte ampliado">
+    <div class="dialog-bar">
+      <span id="dialog-count">Página 1 de 7</span>
+      <div>
+        <button type="button" class="button" id="zoom" aria-pressed="false">Zoom +</button>
+        <button type="button" class="button" id="close" autofocus>Fechar ×</button>
+      </div>
+    </div>
+    <div class="dialog-scroll"><img id="dialog-image" class="dialog-image" alt="Encarte ampliado"></div>
+  </dialog>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const theme = document.getElementById("theme");
+      let currentTheme = "light";
+      try { currentTheme = localStorage.getItem("vs-theme") === "dark" ? "dark" : "light"; } catch {}
+      function setTheme(value) {
+        currentTheme = value;
+        root.dataset.theme = value;
+        theme.textContent = value === "dark" ? "Modo claro" : "Modo escuro";
+        theme.setAttribute("aria-pressed", String(value === "dark"));
+        document.querySelector('meta[name="theme-color"]').content = value === "dark" ? "#191a19" : "#f8f7f4";
+        try { localStorage.setItem("vs-theme", value); } catch {}
+      }
+      setTheme(currentTheme);
+      theme.hidden = false;
+      theme.addEventListener("click", () => setTheme(currentTheme === "dark" ? "light" : "dark"));
+
+      // Revela o texto real, caractere a caractere: sem limites em ch.
+      const title = document.querySelector(".title-stack");
+      const full = title.querySelector(".title-full").textContent;
+      const visual = title.querySelector(".title-visual");
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const letters = Array.from(full);
+        title.classList.add("typing-active");
+        let i = 0;
+        const type = () => {
+          visual.textContent = letters.slice(0, ++i).join("");
+          if (i < letters.length) setTimeout(type, 76);
+          else setTimeout(() => title.classList.remove("typing-active"), 650);
+        };
+        setTimeout(type, 180);
+      }
+
+      const originals = Array.from(document.querySelectorAll("#all-pages a"));
+      const pages = originals.map(a => a.getAttribute("href"));
+      const image = document.getElementById("page-image");
+      const count = document.getElementById("page-count");
+      const prev = document.getElementById("previous"), next = document.getElementById("next");
+      const thumbs = document.getElementById("thumbs");
+      const all = document.getElementById("all-pages"), showAll = document.getElementById("show-all");
+      const dialog = document.getElementById("viewer"), dialogImage = document.getElementById("dialog-image");
+      const zoom = document.getElementById("zoom"), dialogCount = document.getElementById("dialog-count");
+      let index = 0;
+      const thumbButtons = pages.map((src, i) => {
+        const button = document.createElement("button");
+        button.className = "thumb";
+        button.type = "button";
+        button.setAttribute("aria-label", "Ir para página " + (i + 1));
+        const img = document.createElement("img");
+        img.src = src; img.alt = ""; img.loading = "lazy";
+        const label = document.createElement("span");
+        label.textContent = String(i + 1).padStart(2, "0");
+        button.append(img, label);
+        button.addEventListener("click", () => go(i));
+        thumbs.append(button);
+        return button;
+      });
+      function go(i) {
+        index = Math.max(0, Math.min(pages.length - 1, i));
+        image.src = pages[index];
+        image.alt = "Encarte, página " + (index + 1) + " de " + pages.length;
+        count.textContent = String(index + 1).padStart(2, "0") + " / " + String(pages.length).padStart(2, "0");
+        prev.disabled = index === 0; next.disabled = index === pages.length - 1;
+        thumbButtons.forEach((b, n) => n === index ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+      }
+      prev.addEventListener("click", () => go(index - 1));
+      next.addEventListener("click", () => go(index + 1));
+      document.getElementById("reader").addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault(); go(index + (e.key === "ArrowRight" ? 1 : -1));
+        }
+      });
+      showAll.addEventListener("click", () => {
+        const open = all.classList.toggle("open");
+        showAll.setAttribute("aria-expanded", String(open));
+        showAll.textContent = open ? "Ocultar todas" : "Ver todas";
+      });
+      function openViewer() {
+        if (typeof dialog.showModal !== "function") {
+          window.open(pages[index], "_blank", "noopener");
+          return;
+        }
+        dialogImage.src = pages[index];
+        dialogImage.alt = image.alt;
+        dialogCount.textContent = "Página " + (index + 1) + " de " + pages.length;
+        dialogImage.classList.remove("zoomed"); zoom.textContent = "Zoom +"; zoom.setAttribute("aria-pressed", "false");
+        dialog.showModal();
+      }
+      document.getElementById("expand").addEventListener("click", openViewer);
+      document.getElementById("close").addEventListener("click", () => dialog.close());
+      zoom.addEventListener("click", () => {
+        const enlarged = dialogImage.classList.toggle("zoomed");
+        zoom.textContent = enlarged ? "Zoom −" : "Zoom +";
+        zoom.setAttribute("aria-pressed", String(enlarged));
+      });
+      dialog.addEventListener("click", e => { if (e.target === dialog) {
+        const r = dialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+      } });
+      go(0);
+      root.classList.add("enhanced");
+    })();
+  </script>
+</body>
+</html>
